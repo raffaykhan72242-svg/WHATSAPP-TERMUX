@@ -297,7 +297,7 @@ async function main() {
     if (!picks.length) { log("❌ No group selected.", 'red'); process.exit(1); }
     targets = picks.map(i => ({ jid: list[i].id, label: list[i].subject }));
   } else {
-    const raw = await ask(`${C.bold}${C.cyan}📞 TARGET NUMBER(S) (COMMA SEPARATED): ${C.reset}`);
+    const raw = await ask(`${C.bold}${C.cyan}📞 ENTER NUM WITHOUT COUNTRY CODE IF MORE THEN 1 NUMBER THEN USE , 👈 COMMA: ${C.reset}`);
     const nums = raw.split(/[,\s]+/).map(formatPhone).filter(Boolean);
     if (!nums.length) { log("❌ No numbers provided.", 'red'); process.exit(1); }
 
