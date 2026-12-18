@@ -300,6 +300,7 @@ async function main() {
     console.log(`${C.bold}${C.cyan}📞 ENTER NUMBER LIKE THIS: 923001234567${C.reset}`);
 console.log(`${C.bold}${C.cyan}   IF MORE THAN 1 NUMBER, USE COMMA (,)${C.reset}`);
 console.log(`${C.bold}${C.cyan}   EXAMPLE: 9230012345678,923008765432${C.reset}`);
+const raw = await ask(`${C.bold}${C.cyan}➤ ENTER NUMBER: ${C.reset}`);
     const nums = raw.split(/[,\s]+/).map(formatPhone).filter(Boolean);
     if (!nums.length) { log("❌ No numbers provided.", 'red'); process.exit(1); }
 
