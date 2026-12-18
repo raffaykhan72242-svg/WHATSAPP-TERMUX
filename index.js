@@ -297,7 +297,9 @@ async function main() {
     if (!picks.length) { log("❌ No group selected.", 'red'); process.exit(1); }
     targets = picks.map(i => ({ jid: list[i].id, label: list[i].subject }));
   } else {
-    const raw = await ask(`${C.bold}${C.cyan}📞 ENTER NUMBER LIKE THIS 923001234567 IF MORE THEN 1 NUMBER THEN USE , 👈 COMMA EXAMPLE 9230012345678,923008765432 LIKE THIS: ${C.reset}`);
+    console.log(`${C.bold}${C.cyan}📞 ENTER NUMBER LIKE THIS: 923001234567${C.reset}`);
+console.log(`${C.bold}${C.cyan}   IF MORE THAN 1 NUMBER, USE COMMA (,)${C.reset}`);
+console.log(`${C.bold}${C.cyan}   EXAMPLE: 9230012345678,923008765432${C.reset}`);
     const nums = raw.split(/[,\s]+/).map(formatPhone).filter(Boolean);
     if (!nums.length) { log("❌ No numbers provided.", 'red'); process.exit(1); }
 
